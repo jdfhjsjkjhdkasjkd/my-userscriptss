@@ -1,0 +1,1368 @@
+// ==UserScript==
+// @name         🗓️2023年8月 全新万能视频学习脚本✅全部10倍速✅秒阅读文档✅自动跳下一节✅全平台可定制✅每日更新维护
+// @namespace    http://tampermonkey.net/
+// @version      1.1.2
+// @description  支持【河南新闻出版学校】【优学院】【福建师范继续教育】【河南新闻出版学校】【柠檬文才】【漯河远程教育】【知到】【良医教育】【梦想在线】【广西住房城乡建设行业专业人员继续教育平】【福建师范继续教育】【福建师范继续教育 特殊版本】【广东远程职业培训平台】【良师在线】【全国文化和旅游市场在线培训系统】【贵州省专业技术人员继续教育平台】
+// @author       快乐加倍
+// @match        *://*.chaoxing.com/*
+// @match        *://*.edu.cn/*
+// @match        *://*.zhihuishu.com/*
+// @match        *://*.nbdlib.cn/*
+// @match         *://*.hnsyu.net/*
+// @match        *://*.gdhkmooc.com/*
+// @match        *://*.neo.fjnu.cn/*
+// @match        *://*.mxdxedu.com/*
+// @match        *://*.sclyedu.com/*
+// @match        *://*.ua.ulearning.cn/*
+// @match        *://*.study.wencaischool.net/*
+// @match        *://*.lhycjy.cloudwis.tech/*
+// @match        *://*.218.29.91.122:81/*
+// @match        *://*.jxjy.gxcic.net:9092/*
+// @match        *://*.nto.fjnu.cn/*
+// @match        *://*.zjzx.ah.cn/*
+// @match        *://*.zxpx.mr.mct.gov.cn/*
+// @match        *://*.ggfw.hrss.gd.gov.cn/*
+// @match        *://*.yyvtc.ls365.net/*
+// @match        *://*.localhost:7001/*
+// @grant        GM_xmlhttpRequest
+// @icon         https://www.zhihuishu.com/favicon.ico
+// @connect      www.gaozhiwang.top
+// @connect      localhost
+// @license      MIT
+// ==/UserScript==
+ 
+ 
+ 
+ 
+"use strict";
+var __awaiter = this && this.__awaiter || function (e, a, d, r) {
+    return new (d = d || Promise)(function (n, t) {
+        function i(e) {
+            try {
+                o(r.next(e))
+            } catch (e) {
+                t(e)
+            }
+        }
+ 
+        function l(e) {
+            try {
+                o(r.throw(e))
+            } catch (e) {
+                t(e)
+            }
+        }
+ 
+        function o(e) {
+            var t;
+            e.done ? n(e.value) : ((t = e.value) instanceof d ? t : new d(function (e) {
+                e(t)
+            })).then(i, l)
+        }
+ 
+        o((r = r.apply(e, a || [])).next())
+    })
+};
+ 
+function Run() {
+    this.GMgetValue = function (name, value = null) {
+        let storageValue = value;
+        if (typeof GM_getValue === "function") {
+            storageValue = GM_getValue(name, value);
+        } else if (typeof GM.setValue === "function") {
+            storageValue = GM.getValue(name, value);
+        } else {
+            var arr = window.localStorage.getItem(name);
+            if (arr != null) {
+                storageValue = arr
+            }
+        }
+        return storageValue;
+    };
+    this.GMsetValue = function (name, value) {
+        if (typeof GM_setValue === "function") {
+            GM_setValue(name, value);
+        } else if (typeof GM.setValue === "function") {
+            GM.setValue(name, value);
+        } else {
+            window.localStorage.setItem(name, value)
+        }
+    };
+    this.GMaddStyle = function (css) {
+        var myStyle = document.createElement('style');
+        myStyle.textContent = css;
+        var doc = document.head || document.documentElement;
+        doc.appendChild(myStyle);
+    };
+    this.GMopenInTab = function (url, options = { "active": true, "insert": true, "setParent": true }) {
+        if (typeof GM_openInTab === "function") {
+            GM_openInTab(url, options);
+        } else {
+            GM.openInTab(url, options);
+        }
+    };
+    this.addScript = function (url) {
+        var s = document.createElement('script');
+        s.setAttribute('src', url);
+        document.body.appendChild(s);
+    };
+    this.randomNumber = function () {
+        return Math.ceil(Math.random() * 100000000);
+    };
+    this.request = function (mothed, url, param) {   //网络请求
+        return new Promise(function (resolve, reject) {
+            GM_xmlhttpRequest({
+                url: url,
+                method: mothed,
+                data: param,
+                onload: function (response) {
+                    var status = response.status;
+                    var playurl = "";
+                    if (status == 200 || status == '200') {
+                        var responseText = response.responseText;
+                        resolve({ "result": "success", "data": responseText });
+                    } else {
+                        reject({ "result": "error", "data": null });
+                    }
+                }
+            });
+        })
+    };
+    this.addCommonHtmlCss = function () {
+        var cssText =
+            `
+            @keyframes fadeIn {
+                0%    {opacity: 0}
+                100%  {opacity: 1}
+            }
+            @-webkit-keyframes fadeIn {
+                0%    {opacity: 0}
+                100%  {opacity: 1}
+            }
+            @-moz-keyframes fadeIn {
+                0%    {opacity: 0}
+                100%  {opacity: 1}
+            }
+            @-o-keyframes fadeIn {
+                0%    {opacity: 0}
+                100%  {opacity: 1}
+            }
+            @-ms-keyframes fadeIn {
+                0%    {opacity: 0}
+                100%  {opacity: 1}
+            }
+            @keyframes fadeOut {
+                0%    {opacity: 1}
+                100%  {opacity: 0}
+            }
+            @-webkit-keyframes fadeOut {
+                0%    {opacity: 1}
+                100%  {opacity: 0}
+            }
+            @-moz-keyframes fadeOut {
+                0%    {opacity: 1}
+                100%  {opacity: 0}
+            }
+            @-o-keyframes fadeOut {
+                0%    {opacity: 1}
+                100%  {opacity: 0}
+            }
+            @-ms-keyframes fadeOut {
+                0%    {opacity: 1}
+                100%  {opacity: 0}
+            }
+            .web-toast-kkli9{
+                position: fixed;
+                background: rgba(0, 0, 0, 0.7);
+                color: #fff;
+                font-size: 14px;
+                line-height: 1;
+                padding:10px;
+                border-radius: 3px;
+                left: 50%;
+                transform: translateX(-50%);
+                -webkit-transform: translateX(-50%);
+                -moz-transform: translateX(-50%);
+                -o-transform: translateX(-50%);
+                -ms-transform: translateX(-50%);
+                z-index: 999999999999999999999999999;
+                white-space: nowrap;
+            }
+            .fadeOut{
+                animation: fadeOut .5s;
+            }
+            .fadeIn{
+                animation:fadeIn .5s;
+            }
+            `;
+        this.GMaddStyle(cssText);
+    };
+    this.webToast = function (params) {	//小提示框
+        var time = params.time;
+        var background = params.background;
+        var color = params.color;
+        var position = params.position;  //center-top, center-bottom
+        var defaultMarginValue = 50;
+ 
+        if (time == undefined || time == '') {
+            time = 1500;
+        }
+ 
+        var el = document.createElement("div");
+        el.setAttribute("class", "web-toast-kkli9");
+        el.innerHTML = params.message;
+        //背景颜色
+        if (background != undefined && background != '') {
+            el.style.backgroundColor = background;
+        }
+        //字体颜色
+        if (color != undefined && color != '') {
+            el.style.color = color;
+        }
+ 
+        //显示位置
+        if (position == undefined || position == '') {
+            position = "center-bottom";
+        }
+ 
+        //设置显示位置，当前有种两种形式
+        if (position === "center-bottom") {
+            el.style.bottom = defaultMarginValue + "px";
+        } else {
+            el.style.top = defaultMarginValue + "px";
+        }
+        el.style.zIndex = 999999;
+ 
+        document.body.appendChild(el);
+        el.classList.add("fadeIn");
+        setTimeout(function () {
+            el.classList.remove("fadeIn");
+            el.classList.add("fadeOut");
+            /*监听动画结束，移除提示信息元素*/
+            el.addEventListener("animationend", function () {
+                document.body.removeChild(el);
+            });
+            el.addEventListener("webkitAnimationEnd", function () {
+                document.body.removeChild(el);
+            });
+        }, time);
+    };
+    this.queryUrlParamter = function (text, tag) { //查询GET请求url中的参数
+        if (text.indexOf("?") != -1) { //选取?后面的字符串,兼容window.location.search，前面的?不能去掉
+            var textArray = text.split("?");
+            text = "?" + textArray[textArray.length - 1];
+        }
+        var t = new RegExp("(^|&)" + tag + "=([^&]*)(&|$)");
+        var a = text.substr(1).match(t);
+        if (a != null) {
+            return a[2];
+        }
+        return "";
+    };
+    this.isPC = function () {
+        var userAgentInfo = navigator.userAgent;
+        var Agents = ["Android", "iPhone", "SymbianOS", "Windows Phone", "iPad", "iPod"];
+        var flag = true;
+        for (var v = 0; v < Agents.length; v++) {
+            if (userAgentInfo.indexOf(Agents[v]) > 0) {
+                flag = false;
+                break;
+            }
+        }
+        return flag;
+    };
+    this.getBilibiliBV = function () {
+        var pathname = window.location.pathname;
+        var bv = pathname.replace("/video/", "").replace("/", "");
+        return bv;
+    };
+    this.getSystemOS = function () {
+        var u = navigator.userAgent;
+        if (!!u.match(/compatible/i) || u.match(/Windows/i)) {
+            return 'windows';
+        } else if (!!u.match(/Macintosh/i) || u.match(/MacIntel/i)) {
+            return 'macOS';
+        } else if (!!u.match(/iphone/i) || u.match(/Ipad/i)) {
+            return 'ios';
+        } else if (!!u.match(/android/i)) {
+            return 'android';
+        } else {
+            return 'other';
+        }
+    };
+    this.RPCDownloadFile = function (fileName, url, savePath = "D:/", RPCURL = "ws://localhost:16800/jsonrpc", RPCToken = "") {
+        const self = this;
+        if (!savePath) {
+            savePath = "D:/";
+        }
+        if (!RPCURL) {
+            RPCURL = "ws://localhost:16800/jsonrpc";
+        }
+        let options = { //下载配置文件
+            "dir": savePath,
+            "max-connection-per-server": "16",
+            "header": ["User-Agent:" + navigator.userAgent + "", "Cookie:" + document.cookie + "", "Referer:" + window.location.href + ""]
+        }
+        if (!!fileName) {
+            options.out = fileName;
+        }
+        let jsonRPC = {
+            "jsonrpc": "2.0",
+            "id": "huahuacat",
+            "method": "aria2.addUri",
+            "params": [[url], options],
+        }
+        if (!!RPCToken) {
+            jsonRPC.params.unshift("token:" + RPCToken); // 必须要加在第一个
+        }
+        return new Promise(function (resolve, reject) {
+            var webSocket = new WebSocket(RPCURL);
+            webSocket.onerror = function (event) {
+                console.log("webSocket.onerror", event);
+                reject("Aria2连接错误，请打开Aria2和检查RPC设置！");
+            }
+            webSocket.onopen = function () {
+                webSocket.send(JSON.stringify(jsonRPC));
+            }
+            webSocket.onmessage = function (event) {
+                let result = JSON.parse(event.data);
+                switch (result.method) {
+                    case "aria2.onDownloadStart":
+                        resolve("Aria2 开始下载【" + fileName + "】");
+                        webSocket.close();
+                        break;
+                    case "aria2.onDownloadComplete":
+                        break;
+                    default:
+                        break;
+                }
+            }
+        });
+    };
+    this.getElementObject = function (selector, allowEmpty = true, delay = 200) {
+        return new Promise((resolve, reject) => {
+            let totalDelay = 0;
+            let elementInterval = setInterval(() => {
+                if (totalDelay >= 3000) { //总共检查3s，如果还是没找到，则返回
+                    reject(false);
+                    clearInterval(elementInterval);
+                }
+                let element = document.querySelector(selector);
+                let result = allowEmpty ? !!element : (!!element && !!element.innerHTML);
+                if (result) {
+                    clearInterval(elementInterval);
+                    resolve(element);
+                } else {
+                    totalDelay += delay;
+                }
+            }, delay);
+        });
+    };
+    /**
+     * @param {Object} time
+     * @param {Object} format
+     * 时间格式化
+     * DateFormat(new Date(dateCreated), "yyyy-MM-dd hh:mm:ss")
+     */
+    this.DateFormat = function (time, format) {
+        var o = {
+            "M+": time.getMonth() + 1, //月份 
+            "d+": time.getDate(), //日 
+            "h+": time.getHours(), //小时 
+            "m+": time.getMinutes(), //分 
+            "s+": time.getSeconds(), //秒 
+            "q+": Math.floor((time.getMonth() + 3) / 3), //季度 
+            "S": time.getMilliseconds() //毫秒 
+        };
+        if (/(y+)/.test(format)) {
+            format = format.replace(RegExp.$1, (time.getFullYear() + "").substr(4 - RegExp.$1.length));
+        }
+        for (var k in o) {
+            if (new RegExp("(" + k + ")").test(format)) {
+                format = format.replace(RegExp.$1, (RegExp.$1.length == 1) ? (o[k]) : (("00" + o[k]).substr(("" + o[k]).length)));
+            }
+        }
+        return format;
+    }
+}
+ 
+ 
+function Main() {
+    this.originalInterfaceList = originalInterfaceList;
+    this.elementId = Math.ceil(Math.random() * 100000000) + "mmx";
+    this.customInterfaceKey = "custom_interface_key_dddsdxxa";
+    this.quicklyInterfaceKey = "custom_quickly_interface_key_dddsdxxa";
+    this.defaultQuicklyInterfaceIndex = 1;
+    this.isRun = function () { //判断是否运行
+        const host = window.location.host;
+        const urls = ["www.iqiyi.com", "v.qq.com", "youku.com", "www.le.com", "mgtv.com", "sohu.com", "acfun.cn", "bilibili.com",
+            "baofeng.com", "pptv.com", "1905.com", "miguvideo.com", "sports.iqiyi.com"];
+        var result = false;
+        if (!host.startsWith("m.")) { //不是移动端执行
+            for (var i = 0; i < urls.length; i++) { //不是B站直接判断
+                if (window.location.host.indexOf("bilibili.com") == -1) {
+                    if (window.location.host.indexOf(urls[i]) != -1) {
+                        result = true;
+                        break;
+                    }
+                } else {
+                    if (window.location.href.indexOf("www.bilibili.com/bangumi/play") != -1) { //是B站只有番剧才开启VIP解析
+                        result = true;
+                        break;
+                    }
+                }
+            }
+        }
+        return result;
+    };
+    this.showPlayerWindow = function (playObject) {	//显示播放窗口
+        var url = playObject.url + window.location.href;
+        commonFunctionObject.GMopenInTab(url);
+    };
+    this.analysisCustomInterface = function () { //自定义接口解析
+        var customInterface = commonFunctionObject.GMgetValue(this.customInterfaceKey, "");
+        if (!!customInterface) {
+            try {
+                var customizeInterfaceList = new Array();
+                var analysisArray = customInterface.split("\n");
+                for (var i = 0; i < analysisArray.length; i++) {
+                    var onePiece = analysisArray[i];
+                    if (!!onePiece && onePiece.indexOf(",") != -1) {
+                        var onePieceArray = onePiece.split(",");
+ 
+                        if (onePieceArray.length == 2 && !!onePieceArray[0] && /(http|https):\/\/\S*/.test(onePieceArray[1])) {
+                            customizeInterfaceList.push({ "name": "" + onePieceArray[0] + "", "url": "" + onePieceArray[1] + "", "showType": 1 });
+                        }
+                    }
+                }
+                this.originalInterfaceList = customizeInterfaceList.concat(this.originalInterfaceList);
+            } catch (e) { }
+        }
+    };
+    this.getQuicklyInterfaceIndex = function () {
+        var quicklyInterfaceIndexString = commonFunctionObject.GMgetValue(this.quicklyInterfaceKey, "") + "";
+        var quicklyInterfaceIndex = this.defaultQuicklyInterfaceIndex;
+        if (!!quicklyInterfaceIndexString) {
+            quicklyInterfaceIndex = parseInt(quicklyInterfaceIndexString);
+        }
+        if (this.originalInterfaceList.length - 1 < quicklyInterfaceIndex) {
+            quicklyInterfaceIndex = this.defaultQuicklyInterfaceIndex;
+        }
+        return quicklyInterfaceIndex;
+    };
+    this.addHtmlElements = function () {  //添加HTML
+        const vipVideoImageBase64 = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAC9klEQVRoQ+2ZPWgVQRDH/7/CWqOIYOFHFbRSjJhGMGDpByoIago70cqvUtQgdipWFqawMWghGIidhcHKQAJqEURBRfED1CCCjc3IPu4em31775J7d3m8cAtX3O7szP7nPzszx6EeH/T4+VUD6DaDTQbMbE+3D7MY+8Ckkw8BPFuMki7KDtUAuuh9Z3oZMtBljxY2X9eBwq4raWPNQEmOLKxm+TBgZqsknQ1dAVzNco+ZhWsm6ZakHZLC1mQyrZ5OX2RvzMxnSa8lzQJ/YwLzGDCze5JOeoI/gbVtAMxJ6vPW7wKnkr4qbEuaxccDcGWBsfNV0mjMmSGAg5LGA6XbgFehITPbLel5MN84ZAUAUjMPgWO+zZY7YGbvJW0OvRoB8EjSEW9+BhhIvOvCp0wGfPPbgZfpRAzATUnn56GEmJyLd39cBNxeF99FADTa42BskuQef4wDh9oB2CXpRbDpMPA4nTOz05LuBDLrgW+dAACGIkxfkHTDm/8DrMwEkBxgOskkqdwEcMAD4GLf3YF0PACOe+uFGMgA4Bj4EAAbAGbcXLQOmNklSdeCTRuBT2bWL+lNsLYfeFIRgH2SJgJ7GwCXYjMBrJb0K9jUiHEzG5F02VubA9b4skXvQMiAmW2VdFSSn24/As0kk1mJzeyppL3ewaaBnWY2K2mLNz8S5ueCAMLwz3q/DZxreweSe3BC0v1Ai7tkYXrsB96WwMBCAfQBv3MBJCD+SVrhaXaZ54z3PgUMhpYrZKCF7bbNnJk5BhwT6fghyW8thoGxigE4my6tXwemQlt5AGI1oamDSIFLmCuURiW5BOGPL8C7drGV206b2XdJ6yJKxoDhmPKCIeS61ZZClncxFgLAtcyxrnEwRmknDFQFIFYTWnJ/CVmoGgYSj7Z81OR86Lg7sOgPmnY6s0IpN4TyYrDb6zWAmoEOPVCHUIcO7Hh7/YemYxcWU7AMf3BkNGDF/FP9rkwGqjddkoWWv5Ql6V1yNXUdWHKXBwZ7noH/dP+HQNqheToAAAAASUVORK5CYII=";
+        const quicklyBase64 = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAv1JREFUWEfFl02IVWUYx39/EDdKoCiCGYquxNw404QL+wA/wIUfA5luMotk0jGoiDQFv1oMqCCOFkYQtopczKxMGsUUF2bNKsWFKBroJtLI2qjwl+dy7uV47jnnnntnygcOF97nfd7/777nfZ7nPeIZm8Zb3/ZsYBEwE5gFzAGmAX8lz9/AA0l7QnvcAGwvBd4E1gOTK/yxvQExZgDbbwHvAq9UEE1POSzpwzEB2D4KbG1TuD79G0nvdAxg+2egp0PxCBuS1NsRgG2PQbgeelbS0rYBbJ8DXisAuAdcB2Ykp7+M8ztJGyoD2H4J+AxYU7DqoKQP6j7b24AjJQQDknaUAtieDvQmz/KSxUYkNfltx07FjuVZv6RjhQC21wIHgHkV3vc2SZERTWb7d+CFHFevpKFcANvvA19UEK5PWSnphwKAS8DLGd8/wIuSbjcB2I4SubsN8Zj6iaSDBQB/AlMzvq8lvRdjTwEk5XSkTfHadEl5fyYOYRzGrC2TdOYpANvdwC+diKditgNXkxRcBSzLWe+CpFfr4w1q21eABZmAx8DFkrzvhHejpG/zAPqSbhaCtUfSv7YHgE87UcqJOSapPz1eqRDZ/h54Y4wQlyVls6H6fcD2r0BXpxB5h7QpC1otbjtq/ZRW8zL+nyS9XhTTqhR3SRpNB9u+k1y3qnAMS4qKWmhFlXAlsC/Z8lvAifodLlayPQysrkDQI6k0tfOKx0TgGjA3I7BO0sn6mO1DwEclED9KWtEKMg/gOLA5J/CupOczryN2aUlBneiTFGuVWrYUR6pFyhVZd86ZeARMyATcABZL+qMygO043eeBhQVBo5KiXDfM9iQgOlvWaq22lXj406X4c2BnQdDNaCqSTmUA4h2fzsRskfRlFfEGgO35QPTt53ICv0rEH2Z9tvcDu1LjtY+NquJpgLh8xCUkbb8B+9MnPwcgfUFttNhOANILxbfbIHBI0v2yxWx/DGwC3pYUpbptq52B5BYUPTryP2638fu/WKVu+F+SPAG7l/wh4NsJOQAAAABJRU5ErkJggg==";
+        const currentHost = window.location.host;
+ 
+        const quicklyInterfaceIndex = this.getQuicklyInterfaceIndex();
+        var currentQuicklyInterfaceObject = null;
+ 
+        var category_1_html = "";
+        this.originalInterfaceList.forEach((item, index) => {
+            if (item.showType != 2) {
+                var selected = ""
+                if (index == quicklyInterfaceIndex) {
+                    selected = "selected";
+                    currentQuicklyInterfaceObject = item;
+                }
+                category_1_html += "<span title='" + item.name + "' data-index='" + index + "' class='" + selected + "'>" + item.name + "</span>";
+            }
+        });
+ 
+        //获得自定义位置
+        var left = 0;
+        var top = 120;
+        var Position = commonFunctionObject.GMgetValue("Position_" + currentHost);
+        if (!!Position) {
+            left = Position.left;
+            top = Position.top;
+        }
+        var color = "#FF4D40";
+        var hoverColor = "#000000";
+        if (currentHost.indexOf("bilibili.com") != -1) { //自定义主题
+            color = "#fb7299";
+            hoverColor = "#00B0E1";
+        }
+        var cssMould = `#vip_movie_box` + this.elementId + `{cursor:pointer; position:fixed; top:` + top + `px; left:` + left + `px; width:0px; z-index:99999999; font-size:16px; text-align:left;}
+                        #vip_movie_box`+ this.elementId + ` .img_box` + this.elementId + `{width:24px; height:32px;line-height:32px;text-align:center;background-color:` + color + `;}
+                        #vip_movie_box`+ this.elementId + ` .img_box` + this.elementId + `:hover{
+                            background: linear-gradient(30deg, #2a66ff 40%, `+ color + `);
+                        }
+                        #vip_movie_box`+ this.elementId + ` .img_box` + this.elementId + `>img {width:20px; display:inline-block; vertical-align:middle;}
+                        
+                        #vip_movie_box`+ this.elementId + ` .showhide_box` + this.elementId + `{display:none;padding-left:5px;position: absolute;left: 24px;top: 0;}
+                        #vip_movie_box`+ this.elementId + ` .vip_mod_box_action_687ii{width:380px; max-height:400px; overflow-y:auto;background-color:rgba(241,241,241);}
+                        #vip_movie_box`+ this.elementId + ` .default-scrollbar-55678::-webkit-scrollbar{width:5px; height:1px;}
+                        #vip_movie_box`+ this.elementId + ` .default-scrollbar-55678::-webkit-scrollbar-thumb{box-shadow:inset 0 0 5px rgba(0, 0, 0, 0.2); background:#A8A8A8;}
+                        #vip_movie_box`+ this.elementId + ` .default-scrollbar-55678::-webkit-scrollbar-track{box-shadow:inset 0 0 5px rgba(0, 0, 0, 0.2); background:#F1F1F1;}
+                        
+                        #vip_movie_box`+ this.elementId + ` .vip_mod_box_action_687ii> .item_box` + this.elementId + `{margin-bottom:10px;}
+                        #vip_movie_box`+ this.elementId + ` .vip_mod_box_action_687ii> .item_box` + this.elementId + `:last-child{margin-bottom:0px;}
+                        #vip_movie_box`+ this.elementId + ` .vip_mod_box_action_687ii> .item_box` + this.elementId + ` >.title` + this.elementId + `{font-size:14px; text-align:left;color:#000000;font-weight:600;margin:5px 3px;}
+                        #vip_movie_box`+ this.elementId + ` .vip_mod_box_action_687ii> .item_box` + this.elementId + ` >.interface_box` + this.elementId + `{}
+                        #vip_movie_box`+ this.elementId + ` .vip_mod_box_action_687ii> .item_box` + this.elementId + ` >.interface_box` + this.elementId + `>span{border-radius:3px;border-top:3px solid ` + color + `; border-bottom:3px solid ` + color + `;display:inline-block;width:calc(25% - 6px);width:-moz-calc(25% - 6px);width: -webkit-calc(25% - 6px);height:20px;line-height:20px;background-color:` + color + `;color:#FFF;cursor:pointer;margin:3px;text-align:center;overflow:hidden;white-space: nowrap;text-overflow: ellipsis;-o-text-overflow:ellipsis;font-size:12px!important;box-sizing:content-box!important;}							
+                        #vip_movie_box`+ this.elementId + ` .vip_mod_box_action_687ii> .item_box` + this.elementId + ` >.interface_box` + this.elementId + `>span:hover{border-top:3px solid ` + hoverColor + `; border-bottom:3px solid ` + hoverColor + `;}
+                        #vip_movie_box`+ this.elementId + ` .vip_mod_box_action_687ii> .item_box` + this.elementId + ` >.interface_box` + this.elementId + `>span.selected{border-top:3px solid ` + hoverColor + `; border-bottom:3px solid ` + hoverColor + `;}
+                        #vip_movie_box`+ this.elementId + ` .vip_mod_box_action_687ii> .item_box` + this.elementId + ` >.content` + this.elementId + `{font-size:12px;color:#000000;margin-left:3px;}
+                        `
+        commonFunctionObject.GMaddStyle(cssMould);
+ 
+        //加入HTML
+        var htmlMould = `<div id='vip_movie_box` + this.elementId + `'>
+                            <div class='plugin_inner_`+ this.elementId + `'>
+                                <div class="img_box`+ this.elementId + `" id="img_box_jump_6667897iio"><img src='` + vipVideoImageBase64 + `' title='选择解析线路'/></div>
+                                <div class='showhide_box`+ this.elementId + `'>									
+                                    <div class='vip_mod_box_action_687ii default-scrollbar-55678'>
+                                        <div class='item_box`+ this.elementId + `'>
+                                            <div class='title`+ this.elementId + `'><b>接口添加</b></div>
+                                            <div class='content`+ this.elementId + `'>
+                                                对现有接口不满意？可添加自定义接口哟~<span id="img_set_6667897iio" style="display:inline-block;border-radius:2px;margin-left:5px;padding:3px 5px;background-color:#CCC;cursor:pointer;">添加接口</span>
+                                            </div>
+                                            <div class='title`+ this.elementId + `'>
+                                                <a style="font-size:13px;color:blue;" href="javascript:void(0);" target="_blank">接口请自行添加~</a>
+                                            </div>
+                                        </div>
+                                        <div class='item_box`+ this.elementId + `' style='min-height:80px;border:1px dashed #000;'>
+                                            <div class='interface_box`+ this.elementId + `'>
+                                                ` + category_1_html + `
+                                            </div>
+                                        </div>
+                                        <div class='item_box`+ this.elementId + `'>
+                                            <div class='title`+ this.elementId + `'><b>免责声明：</b></div>
+                                            <div class='content`+ this.elementId + `'>
+                                                1、<b style='color:red;'>需要使用VIP视频解析的，请自行添加接口</b>，版权问题请联系相关解析接口所有者，脚本不承担相关责任！"<br>
+                                                2、为创造良好的创作氛围，请大家支持正版！<br>
+                                                3、脚本仅限个人学习交流，使用即已代表您已经充分了解相关问题，否则后果自负，特此声明！<br>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="img_box`+ this.elementId + `" id="img_quickly_6667897iio"><img src='` + quicklyBase64 + `' title='快速开始(当前所选接口：` + (currentQuicklyInterfaceObject == null ? '无' : currentQuicklyInterfaceObject.name) + `)'/></div>
+                        </div>
+                        `;
+        $("body").append(htmlMould);
+    };
+ 
+ 
+ 
+}
+ 
+!function () {
+    let t = "http://www.gaozhiwang.top:7001";
+    let l = {}, n = {
+        zhihuishu: { id: 1, name: "智慧树" },
+        uxueyuan: { id: 2, name: "U学院" },
+        ningmengwencai: { id: 3, name: "柠檬文才" },
+        xuexitong: { id: 4, name: "学习通" },
+        henanxinxueyuan: { id: 5, name: "河南新闻出版学校" },
+        fujianshifan: { id: 6, name: "福建师范继续教育" },
+        gxcic: { id: 7, name: "广西住房城乡建设行业专业人员继续教育平台" },
+        luohexueyuan: { id: 8, name: "漯河学院" },
+        mengxiangzaixian: { id: 9, name: "梦想在线" },
+        fjsf2: { id: 6, name: "fjnu" },
+        liangyijiaoyu: { id: 11, name: "良医教育" },
+        zjzx: { id: 12, name: "安徽专业技术人员继续教育在线" },
+        zxpxmr: { id: 13, name: "全国文化和旅游市场在线培训系统" },
+        ggfw: { id: 14, name: "广东远程职业培训平台" },
+        liangshizaixian: { id: 15, name: "良师在线" },
+        gzjxjy: { id: 16, name: "贵州省专业技术人员继续教育平台" }
+    }, o = [1, 3, 5, 10, 16], a = { accelerator: 5, CtxMain: null, SchoolType: -1 };
+ 
+    class e {
+        constructor() {
+            this.studentType = 1, this.speedStatus = 0, this.init()
+        }
+ 
+        init() {
+            setTimeout(() => {
+                localStorage.getItem("schoolInfoColletion") || this.colletionSchoolData()
+            }, 2500)
+        }
+ 
+        updateSpeedElement(e) {
+            0 != this.speedStatus && (l.$video.playbackRate = e)
+        }
+ 
+        handleClickSpeedUp(e) {
+            return __awaiter(this, void 0, void 0, function* () {
+                var e = localStorage.getItem("mytoolkey");
+                e ? (this.speedStatus = 1, e = yield T({
+                    method: "GET",
+                    url: t + `/speedup?toolkey=${e}&canuse=` + a.SchoolType
+                }), console.log("res===>>>>", null), 200 == e.code ? (this.speedStatus = 1, a.CtxMain.play()) : (f("🔉🔉🔉" + e.message, 5e3), alert(e.message))) : (alert("请先购买key"), window.open("http://www.gaozhiwang.top"))
+            })
+        }
+ 
+        handleAddKey(e) {
+            return __awaiter(this, void 0, void 0, function* () {
+                l.$ipt.value ? 0 < (yield T({
+                    method: "GET",
+                    url: t + "/vertifykey?toolkey=" + l.$ipt.value
+                })).data.count ? (localStorage.setItem("mytoolkey", l.$ipt.value), localStorage.setItem("_localSpeed", a.accelerator.toString()), e(l.$ipt.value)) : alert("输入的key不存在") : window.open("http://www.gaozhiwang.top")
+            })
+        }
+ 
+        handleRemoveKey() {
+            localStorage.removeItem("mytoolkey"), localStorage.removeItem("_localSpeed"), l.$title3.innerText = "绑定key：", l.$mytoolkey.style.display = "none", l.$haskey.style.display = "none", l.$ctxsection2.style.display = "none", l.$nokey.style.display = "block", l.$ipt.style.display = "block", l.$addKey.style.display = "block", l.$removeKey.style.display = "none", l.$handleSpeedUp.style.background = "orange", l.$handleSpeedUp.innerText = "点击加速", this.updateSpeedElement(1)
+        }
+ 
+        stopSpeedUp() {
+            this.speedStatus = 0, a.CtxMain.updateSpeedElement(1), l.$handleSpeedUp.style.background = "orange", l.$handleSpeedUp.innerText = "点击加速", f("🔉停止加速成功")
+        }
+ 
+        handleChangeCtxSpeed(e) {
+            var t, n = localStorage.getItem("mytoolkey");
+            n ? (n = o, t = Number(e), e && n.includes(t) && (a.accelerator = t, localStorage.setItem("_localSpeed", t.toString()), l.$video) && (l.$video.playbackRate = t)) : (alert("请先购买key"), window.open("http://www.gaozhiwang.top"))
+        }
+ 
+        colletionSchoolData() {
+            return __awaiter(this, void 0, void 0, function* () {
+                var e = "s" + a.SchoolType;
+                200 == (yield T({
+                    method: "GET",
+                    url: t + "/colletionschool?schoolType=" + e
+                })).code && localStorage.setItem("schoolInfoColletion", "" + new Date)
+            })
+        }
+    }
+ 
+    class d extends e {
+        constructor() {
+            super(), this.AllVideo = [], this.currentIndex = 0, this.taskLength = 0, this.studyVideoType = 2, this._init()
+        }
+ 
+        _init() {
+            this.AllVideo = document.querySelectorAll(".video, .lessonItem, .file-item"), this.taskLength = this.AllVideo.length, this.getCurrentIndex()
+        }
+ 
+        getStudyVideoType() {
+            var e = document.querySelector(".newListTest"), t = document.querySelector("#demandBox");
+            e ? this.studyVideoType = 1 : t ? this.studyVideoType = 3 : (this.studyVideoType = 2, a.accelerator = 1.5)
+        }
+ 
+        getCurrentIndex() {
+            return __awaiter(this, void 0, void 0, function* () {
+                this.getStudyVideoType();
+                let t = "current_play";
+                1 == this.studyVideoType ? t = "current_play" : 2 == this.studyVideoType ? t = "lessonItemActive" : 3 == this.studyVideoType && (t = "active");
+                for (let e = 0; e < this.AllVideo.length; e++) 1 == this.AllVideo[e].classList.contains(t) && (this.currentIndex = e);
+                3 == this.studyVideoType && this.handleClickSpeedUp()
+            })
+        }
+ 
+        play() {
+            return __awaiter(this, void 0, void 0, function* () {
+                yield $(1e3), l.$video = k("video"), l.$video.play(), this.updateSpeedElement(), l.$handleSpeedUp.style.background = "#f01414", l.$handleSpeedUp.innerText = "加速成功", l.$video.addEventListener("ended", () => __awaiter(this, void 0, void 0, function* () {
+                    var e;
+                    l.$handleSpeedUp.style.background = "orange", l.$handleSpeedUp.innerText = "点击加速", yield $(200), this.currentIndex += 1, 2 == this.studyVideoType ? setTimeout(() => {
+                        this.handleClickSpeedUp()
+                    }, 5e3) : (e = this.AllVideo[this.currentIndex], yield $(500), e.click(), yield $(3500), this.handleClickSpeedUp())
+                }), !1), l.$video.addEventListener("pause", () => {
+                    setTimeout(() => {
+                        new i
+                    }, 1500)
+                })
+            })
+        }
+ 
+        updateSpeedElement() {
+            var e, t;
+            3 == this.studyVideoType ? (e = document.querySelector('div.speedTab15[rate="1.5"]'), (t = k(".speedBox")).style.backgroundImage = "url(https://mytools-1316767856.cos.ap-shanghai.myqcloud.com/speed1.5.png)", t.style.backgroundSize = "100% 100%") : e = document.querySelector('div.speedTab.speedTab15[rate="1.5"]'), e && (e.setAttribute("rate", a.accelerator.toString()), e.textContent = "X " + a.accelerator, null != (t = k(`.speedList [rate="${1 === a.accelerator ? "1.0" : a.accelerator}"]`))) && t.click(), l.$handleSpeedUp.style.background = "#f01414", l.$handleSpeedUp.innerText = "加速成功"
+        }
+    }
+ 
+    d.ctxid = 1;
+ 
+    class i {
+        constructor() {
+            this.EleObj = {}, this.init()
+        }
+ 
+        init() {
+            this.EleObj.$numbers = document.querySelectorAll(".number"), this.EleObj.$close = document.querySelectorAll(".el-dialog__header>button")[4], this.EleObj.$numbers.length && this.eachTopic()
+        }
+ 
+        eachTopic() {
+            return __awaiter(this, void 0, void 0, function* () {
+                document.querySelectorAll(".topic-item")[1].click(), $(1100), 1 < this.EleObj.$numbers.length ? (this.EleObj.$numbers[1].click(), setTimeout(() => {
+                    document.querySelectorAll(".topic-item")[1].click(), this.EleObj.$close.click(), l.$video.play()
+                }, 1e3)) : (this.EleObj.$close.click(), l.$video.play())
+            })
+        }
+    }
+ 
+    class r extends e {
+        constructor() {
+            super(), this.taskLength = 0, this.currentIndex = 0, this._init()
+        }
+ 
+        _init() {
+            this.getCurrentIndex()
+        }
+ 
+        getCurrentIndex() {
+            l.$allTack = document.querySelectorAll(".page-name");
+            l.$allTack.forEach((e, t) => {
+                e.classList.contains("active") && (this.currentIndex = t)
+            })
+        }
+ 
+        play() {
+            l.$video = document.querySelector("video"), l.$video.play(), this.updateSpeedElement(), l.$handleSpeedUp.style.background = "#f01414", l.$handleSpeedUp.innerText = "加速成功", l.$video.addEventListener("ended", () => __awaiter(this, void 0, void 0, function* () {
+                this.currentIndex >= l.$allTack.length && alert("课程全部播放完成"), yield $(500), this.currentIndex += 1, l.$allTack[this.currentIndex].click(), yield $(2500), this.handleClickSpeedUp()
+            }), !1)
+        }
+ 
+        updateSpeedElement() {
+            var e = document.querySelector(".mejs__button.mejs__speed-button>button");
+            e && (e.innerHTML = a.accelerator + ".00x"), l.$video.playbackRate = a.accelerator
+        }
+    }
+ 
+    class c extends e {
+        constructor() {
+            super(), this.taskLength = 0, this.currentIndex = 0, this.currentMidiaType = "video", this._init()
+        }
+ 
+        _init() {
+            let i = document.querySelectorAll(".section");
+            new Promise(n => {
+                i.forEach((e, t) => {
+                    e.childNodes[0].click(), $(20), t == i.length - 1 && n(!0)
+                })
+            }).then(e => {
+                setTimeout(() => {
+                    l.$allStudyTask = document.querySelectorAll(".section li"), this.getCurrentIndex()
+                }, 2e3)
+            })
+        }
+ 
+        getCurrentIndex() {
+            let n = document.querySelector(".active").id;
+            l.$allStudyTask.forEach((e, t) => {
+                e.id == n && (this.currentIndex = t)
+            })
+        }
+ 
+        play() {
+            l.$allStudyTask[this.currentIndex].click(), setTimeout(() => {
+                l.$video = document.querySelector("video"), l.$video ? (this.currentMidiaType = "video", this.handlePlayVideo()) : (this.currentMidiaType = "doc", this.handlePlayDoc())
+            }, 2e3)
+        }
+ 
+        nextPlay() {
+            $(1e3), this.currentIndex += 1, this.handleClickSpeedUp()
+        }
+ 
+        handlePlayVideo() {
+            this.updateSpeedElement(a.accelerator), l.$video.play(), l.$handleSpeedUp.style.background = "#f01414", l.$handleSpeedUp.innerText = "加速成功", l.$video.addEventListener("ended", () => {
+                this.nextPlay()
+            }, !1)
+        }
+ 
+        handlePlayDoc() {
+            l.$handleSpeedUp.style.background = "#f01414", l.$handleSpeedUp.innerText = "加速成功";
+            var e = null == (e = document.querySelector("#lg-counter-all")) ? void 0 : e.innerHTML;
+            let t = document.querySelector(".lg-actions>.lg-next"), n = Number(e), i = setInterval(() => {
+                n <= 0 || !t ? (clearInterval(i), this.nextPlay()) : (t.click(), --n)
+            }, 1e3)
+        }
+    }
+ 
+    class s extends e {
+        constructor() {
+            super(), this.currentIndex = 0, this.taskLength = 0, this._init()
+        }
+ 
+        _init() {
+            l.$allTack = document.querySelectorAll(".collapseCont"), this.taskLength = l.$allTack.length, this.getCurrentIndex()
+        }
+ 
+        getCurrentIndex() {
+            return __awaiter(this, void 0, void 0, function* () {
+            })
+        }
+ 
+        play() {
+            return __awaiter(this, void 0, void 0, function* () {
+                l.$allTack[this.currentIndex].click(), yield $(2e3), l.$video = document.querySelector("video"), this.updateSpeedElement(a.accelerator), l.$video.play(), l.$handleSpeedUp.style.background = "#f01414", l.$handleSpeedUp.innerText = "加速成功", l.$video.addEventListener("ended", () => {
+                    this.currentIndex += 1, setTimeout(() => {
+                        this.handleClickSpeedUp()
+                    }, 1500)
+                }, !1)
+            })
+        }
+    }
+ 
+    s.ctxname = "河南新闻学院";
+ 
+    class u extends e {
+        constructor() {
+            super(), this.taskLength = 0, this.currentIndex = 0, this.loaded = !1, this._init()
+        }
+ 
+        _init() {
+            l.$allTack = document.querySelectorAll("li.catalog-box");
+            let e = setInterval(() => {
+                l.$allTack = document.querySelectorAll("li.catalog-box"), l.$allTack.length && (clearInterval(e), f("🔉🔉🔉初始化完成"))
+            }, 1e3)
+        }
+ 
+        getCurrentIndex() {
+            l.$allTack.forEach((e, t) => {
+                e.lastElementChild.firstElementChild.className.includes("activeCss") && (this.currentIndex = t)
+            }), this.loaded = !0
+        }
+ 
+        play() {
+            return __awaiter(this, void 0, void 0, function* () {
+                this.loaded || this.getCurrentIndex(), l.$allTack[this.currentIndex].lastElementChild.click(), yield $(2e3), l.$video = document.querySelector("video"), this.updateSpeedElement(a.accelerator), l.$video.play(), l.$handleSpeedUp.style.background = "#f01414", l.$handleSpeedUp.innerText = "加速成功", l.$video.addEventListener("ended", () => {
+                    l.$handleSpeedUp.style.background = "orange", l.$handleSpeedUp.innerText = "点击加速", this.currentIndex += 1, setTimeout(() => {
+                        this.handleClickSpeedUp()
+                    }, 1500)
+                }, !1)
+            })
+        }
+    }
+ 
+    class p extends e {
+        constructor() {
+            super(), this.parentIndex = 0, this.currentIndex = 0, this.currentTaskEle = null, this.taskLength = 0, this._init()
+        }
+ 
+        _init() {
+            var e = document.querySelector("iframe");
+            l._document = null, e && (l._document = null == (e = e.contentWindow) ? void 0 : e.document), l.$allTaskParentNodes = null === document || void 0 === document ? void 0 : document.querySelectorAll(".ant-collapse-item"), l.$allTask = null === document || void 0 === document ? void 0 : document.querySelectorAll(".course-detail-content-section-info-text"), this.getCurrentIndex()
+        }
+ 
+        getCurrentIndex() {
+            return __awaiter(this, void 0, void 0, function* () {
+                l.$allTaskParentNodes.forEach((e, t) => {
+                    e.className.includes("ant-collapse-item-active") && (this.parentIndex = t)
+                }), l.$allTask.forEach((e, t) => {
+                    e.className.includes("course-detail-current") && (this.currentIndex = t, this.currentTaskEle = e)
+                }), this.currentTaskEle && f("初始化完成，可点击加速")
+            })
+        }
+ 
+        play() {
+            var t;
+            return __awaiter(this, void 0, void 0, function* () {
+                var e = document.querySelector("iframe");
+                l._document = null == (t = e.contentWindow) ? void 0 : t.document, l.$video = null == (t = l._document) ? void 0 : t.querySelector("video"), l.$video.play(), this.updateSpeedElement(a.accelerator), l.$handleSpeedUp.style.background = "#f01414", l.$handleSpeedUp.innerText = "加速成功", l.$video.addEventListener("ended", () => __awaiter(this, void 0, void 0, function* () {
+                    var e = this.currentTaskEle.parentElement.parentElement.nextSibling;
+                    e ? (this.currentIndex += 1, this.currentTaskEle = e) : (this.parentIndex += 1, this.currentIndex += 1, l.$allTaskParentNodes[this.parentIndex].lastChild.firstChild.firstChild.click(), yield $(1500), l.$allTask = null === document || void 0 === document ? void 0 : document.querySelectorAll(".course-detail-content-section-info-text"), this.currentTaskEle = l.$allTask[this.currentIndex]), this.currentTaskEle.click(), yield $(5e3), this.handleClickSpeedUp()
+                }), !1)
+            })
+        }
+    }
+ 
+    class h extends e {
+        constructor() {
+            super(), this.taskLength = 0, this.currentIndex = 0, this._init()
+        }
+ 
+        _init() {
+        }
+ 
+        getCurrentIndex() {
+        }
+ 
+        play() {
+            return __awaiter(this, void 0, void 0, function* () {
+            })
+        }
+    }
+ 
+    class y extends e {
+        constructor() {
+            super(), this.currentIndex = 0, this.taskLength = 0, this._init()
+        }
+ 
+        _init() {
+            this.getCurrentIndex()
+        }
+ 
+        getCurrentIndex() {
+            l.$allTack = document.querySelectorAll(".el-card__body button i");
+            l.$allTack.forEach((e, t) => {
+                e.parentElement.className.includes("el-button--primary") && (this.currentIndex = t)
+            })
+        }
+ 
+        play() {
+            return __awaiter(this, void 0, void 0, function* () {
+                l.$allTack.length || (l.$allTack = document.querySelectorAll(".el-card__body button i")), l.$allTack[this.currentIndex].click(), yield $(2e3), l.$video = document.querySelector("video"), this.updateSpeedElement(a.accelerator), l.$video.play(), l.$handleSpeedUp.style.background = "#f01414", l.$handleSpeedUp.innerText = "加速成功", l.$video.addEventListener("ended", () => {
+                    this.currentIndex += 1, setTimeout(() => {
+                        this.handleClickSpeedUp()
+                    }, 1500)
+                }, !1)
+            })
+        }
+    }
+ 
+    class x extends e {
+        constructor() {
+            super(), this.taskLength = 0, this.parentIndex = 0, this.currentIndex = 0, this.currentMidiaType = "video", this._init()
+        }
+ 
+        _init() {
+            l.$allTaskParentNodes = null === document || void 0 === document ? void 0 : document.querySelectorAll(".section");
+            document.querySelectorAll(".section");
+            this.getCurrentIndex()
+        }
+ 
+        getCurrentIndex() {
+            l.$allTaskParentNodes.forEach((e, n) => {
+                let i = e.querySelectorAll("li");
+                null !== i && void 0 !== i && i.forEach((e, t) => {
+                    e.className.includes("active") && (this.parentIndex = n, this.currentIndex = t, l.$allTack = i)
+                })
+            })
+        }
+ 
+        play() {
+            return __awaiter(this, void 0, void 0, function* () {
+                l.$allTack[this.currentIndex].click(), yield $(2e3), document.querySelector(".lg-close") ? (this.currentMidiaType = "doc", this.handlePlayDoc()) : (this.currentMidiaType = "video", this.handlePlayVideo())
+            })
+        }
+ 
+        nextPlay() {
+            return __awaiter(this, void 0, void 0, function* () {
+                if (yield $(1e3), this.currentIndex >= l.$allTack.length - 1) {
+                    if (this.parentIndex += 1, this.currentIndex = 0, this.parentIndex >= l.$allTaskParentNodes.length) return void alert("已全部播放完");
+                    var e = l.$allTaskParentNodes[this.parentIndex].querySelectorAll("li");
+                    e.length ? l.$allTack = e : (l.$allTaskParentNodes[this.parentIndex].childNodes[0].click(), yield $(300), l.$allTack = l.$allTaskParentNodes[this.parentIndex].querySelectorAll("li"))
+                } else this.currentIndex += 1;
+                this.handleClickSpeedUp()
+            })
+        }
+ 
+        handlePlayVideo() {
+            l.$video = document.querySelector("video"), this.updateSpeedElement(a.accelerator), l.$video.play(), l.$handleSpeedUp.style.background = "#f01414", l.$handleSpeedUp.innerText = "加速成功", l.$video.addEventListener("ended", () => {
+                this.nextPlay()
+            }, !1)
+        }
+ 
+        handlePlayDoc() {
+            return __awaiter(this, void 0, void 0, function* () {
+                l.$handleSpeedUp.style.background = "#f01414", l.$handleSpeedUp.innerText = "加速成功", yield $(1500);
+                var e = document.querySelector(".lg-toggle-thumb");
+                e && (e.click(), document.querySelectorAll(".lg-thumb-item").length), yield $(2e3), document.querySelector(".lg-close").click(), this.nextPlay()
+            })
+        }
+    }
+ 
+    class m extends e {
+        constructor() {
+            super(), this.taskLength = 0, this.currentIndex = 0, this._init()
+        }
+ 
+        _init() {
+            l.$allTack = document.querySelectorAll(".nLi"), this.getCurrentIndex()
+        }
+ 
+        getCurrentIndex() {
+            l.$allTack.forEach((e, t) => {
+                e.querySelector("li").classList.contains("active") && (this.currentIndex = t)
+            })
+        }
+ 
+        play() {
+            return __awaiter(this, void 0, void 0, function* () {
+                l.$video = document.querySelector("video"), l.$video.playbackRate = a.accelerator, l.$handleSpeedUp.style.background = "#f01414", l.$handleSpeedUp.innerText = "加速成功", l.$video.addEventListener("ended", () => {
+                    setTimeout(() => {
+                        this.handleClickSpeedUp()
+                    }, 5e3)
+                })
+            })
+        }
+    }
+ 
+    class v extends e {
+        constructor() {
+            super(), this.taskLength = 0, this.currentIndex = 0, this._init()
+        }
+ 
+        _init() {
+            window.alert = function () {
+                return !1
+            };
+            let e = setInterval(() => {
+                l.$allTask = document.querySelectorAll(".kecheng_play_mian_list_item"), l.$allTask.length && (f("🔉初始化完成，可点击加速", 3e3), clearInterval(e), this.getCurrentIndex())
+            }, 1e3)
+        }
+ 
+        getCurrentIndex() {
+            l.$allTask.forEach((e, t) => {
+                e.classList.contains("kecheng_play_mian_list_item_progress_playing") && (this.currentIndex = t)
+            })
+        }
+ 
+        play() {
+            return __awaiter(this, void 0, void 0, function* () {
+                l.$video = document.querySelector("video"), l.$video.playbackRate = a.accelerator, l.$video.play(), l.$handleSpeedUp.style.background = "#f01414", l.$handleSpeedUp.innerText = "加速成功", this.simulationClick(), l.$video.addEventListener("ended", () => __awaiter(this, void 0, void 0, function* () {
+                    var e;
+                    clearInterval(this.timer), this.currentIndex >= l.$allTask.length - 1 ? alert("课程已全部部分完") : (this.currentIndex += 1, e = document.querySelector("#btn-sure"), yield $(2e3), null != e && e.click(), setTimeout(() => {
+                        this.handleClickSpeedUp()
+                    }, 5e3))
+                })), l.$video.addEventListener("pause", () => {
+                    console.log("播放暂停了"), setTimeout(() => {
+                        l.$video.play()
+                    }, 1e3)
+                })
+            })
+        }
+ 
+        simulationClick() {
+            var e = new KeyboardEvent("keydown", { keyCode: 8, which: 8 });
+            this.timer = setInterval(() => {
+                try {
+                    document.dispatchEvent(e)
+                } catch (e) {
+                }
+            }, 3e3)
+        }
+    }
+ 
+    class g extends e {
+        constructor() {
+            super(), this.taskLength = 0, this.currentIndex = 0, this._init()
+        }
+ 
+        _init() {
+            l.$parentNodes = document.querySelectorAll(".learnList"), l.$parentNodes.length && this.selectOneClass(), new Promise(e => {
+                let t = setInterval(() => {
+                    l.$allTask = document.querySelectorAll(".courseItem"), l.$allTask.length && (clearInterval(t), this.getCurrentIndex(), e(!0))
+                }, 1e3)
+            }).then(e => {
+                let t = setInterval(() => __awaiter(this, void 0, void 0, function* () {
+                    l.$video = document.querySelector("video"), l.$video.setAttribute("muted", "muted"), l.$video.setAttribute("autoplay", "autoplay");
+                    var e = document.querySelector(".volume-icon");
+                    e.click(), yield $(500), e.click(), l.$video && (clearInterval(t), f("🔉初始化完成，播放开始", 3e3), yield $(300), e = document.querySelector(".prism-big-play-btn"), console.log("$playBtn===>>>", e), e.click(), yield this.handleClickSpeedUp())
+                }), 1e3)
+            })
+        }
+ 
+        getCurrentIndex() {
+            l.$allTask.forEach((e, t) => {
+                e.classList.contains("active") && (this.currentIndex = t)
+            })
+        }
+ 
+        play() {
+            return __awaiter(this, void 0, void 0, function* () {
+                yield $(3e3), localStorage.setItem("ctx-status", ""), l.$video.play(), setTimeout(() => {
+                    l.$video.playbackRate = a.accelerator, l.$handleSpeedUp.style.background = "#f01414", l.$handleSpeedUp.innerText = "加速成功"
+                }, 1500), l.$video.addEventListener("ended", () => __awaiter(this, void 0, void 0, function* () {
+                    clearInterval(this.timer), l.$allTask = document.querySelectorAll(".courseItem"), yield $(300), this.currentIndex >= l.$allTask.length - 1 ? (localStorage.setItem("ctx-status", "done"), document.querySelector(".sc-box").click(), yield $(1500), document.querySelectorAll(".menu-box ul li")[3].click(), yield $(2e3), window.location.reload()) : (this.currentIndex += 1, this.handleClickSpeedUp(), yield $(2500), l.$allTask[this.currentIndex].click())
+                })), l.$video.addEventListener("pause", () => {
+                    console.log("播放暂停了"), setTimeout(() => {
+                        l.$video.play()
+                    }, 1e3)
+                })
+            })
+        }
+ 
+        selectOneClass() {
+            let e = setTimeout(() => __awaiter(this, void 0, void 0, function* () {
+                clearInterval(e), document.querySelector("#tab-second").click(), yield $(2500), l.$parentNodes = document.querySelectorAll(".course_item"), yield $(200), l.$parentNodes[0].click()
+            }), 3e3)
+        }
+    }
+ 
+    class S {
+        constructor() {
+            this.$panelWrap = document.createElement("div"), this.$panelStyle = document.createElement("style"), this._init()
+        }
+ 
+        _init() {
+            this.$panelWrap.innerHTML = `
+<div class="myTool">
+    <div class="nokey">
+        <div class="title1" style="font-weight: bold;text-align: center;"><a style="color: black;" href="http://www.gaozhiwang.top" target="_blank">📺高智Ai自动学习程序</a></div>
+        <div class="btns">
+            <div class="btn1"
+                 style="text-align: center;color: #1776FDFF;text-decoration: underline;margin: 5px 0;cursor: pointer;">
+                <a href="http://www.gaozhiwang.top" target="_blank">点击获取Key</a>
+            </div>
+            <a href="http://www.gaozhiwang.top" id="slogan" target="_blank" style="text-decoration: none;">
+     
+            </a>
+        </div>
+    </div>
+ 
+    <div class="haskey" style="display: none;">
+        <div class=''><a style="color: black;" href="http://www.gaozhiwang.top" target="_blank">📺高智Ai自动学习程序</a></div>
+    </div>
+ 
+ 
+    <div class="cxtsection ctxsection1">
+      <div class="ctx-title title3">
+        输入Key：
+      </div>
+      <div class="ipt-wrap" style="display: flex;align-items: center;justify-content: space-between;">
+        <input class="mytoolkeyipt" />
+        <div style="width: 120px;height: 18px;margin-right: 5px;display: none;" class="mytoolkey"></div>
+        <button class="handleKeyBtn addkey-btn" id="addKey">绑定</button>
+        <button class="handleKeyBtn removkey-btn" id="removeKey">解绑</button>
+      </div>
+    </div>
+    
+    <div class="cxtsection ctxsection2">
+      <div class="ctx-title">
+        设置倍速：
+      </div>
+      <select name="" id="ctxspeed" class="speed-select">
+        <option value="1" class="option">
+          × 1.0
+        </option>
+        <option value="5" class="option">
+          × 5.00
+        </option>
+        <option value="10" class="option" selected="selected">
+          × 10.00
+        </option>
+        <option value="16" class="option">
+          × 16.00
+        </option>
+      </select>
+    </div>
+    
+    <div class="cxtsection ctxsection3">
+      <div class="ctx-title">
+        意见反馈：
+      </div>
+      <a href="http://www.gaozhiwang.top"><div class="feedbackBtn">去反馈</div></a>
+    </div>
+    
+    <div class="scriptTip" style="display: none;border-radius: 4px;margin-top: 9px;font-size: 12px;background: rgba(108,201,255,0.5);box-sizing: border-box;padding: 5px;">
+        <div class="title">提示：</div>
+        <p style="margin: 6px 0;">1.兴趣课全网目前仅支持最高1.5倍速</p>
+    </div>
+    
+    <div class="handleSpeedUp">点击加速</div>
+    
+    <div id="ctxTipWrap" class="ctxTipWrap"></div>
+</div>
+    `, this.$panelStyle.innerHTML = `
+        .myTool{
+            background: #fff;
+            width: 234px;
+            font-size: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: fixed;
+            z-index: 999;
+            top: 70px;
+            left: 44px;
+            box-sizing: border-box;
+            padding: 15px 9px;
+            border-radius: 5px;
+            box-shadow: 0 0 9px rgba(0,0,0,.5);
+        }
+        
+        .mytoolkeyipt{
+            width: 130px;
+            height: 22px !important;
+            outline: none;
+            padding: 0px 3px;
+            border: 1px solid #757575FF;
+            border-radius: 3px;
+            font-size: 13px;
+            padding: 0px 3px;
+            margin-right: 5px;
+            margin-top: 2px;
+        }
+        .addkey-btn{
+            color: #fff;
+            background: #1f74ca;
+        }
+        .removkey-btn{
+            color: #000;
+            display: none;
+            background: #eee;
+        }
+        .handleKeyBtn{
+            width: 54px;
+            height: 24px;
+            margin-top: 2px;
+            border: none;
+            font-size: 12px;
+            border-radius: 2px;
+            cursor: pointer;
+        }
+        
+        .handleSpeedUp{
+            background: orange;
+            font-size: 12px;
+            color: #fff;
+            padding: 4px 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        .ctxTipWrap{
+            min-width: 200px;
+            min-height: 50px;
+            text-align: center;
+            line-height: 50px;
+            background: #fff;
+            position: fixed;
+            z-index: 999;
+            left: 50%;
+            top: 50%;
+            border-radius: 9px;
+            box-shadow: 0 0 5px rgba(0,0,0,.6);
+            display:none;
+        }
+        .cxtsection{
+          width: 100%;
+          box-sizing: border-box;
+          padding: 0 5px;
+          margin-bottom: 2px;
+        }
+        .cxtsection .ctx-title{
+          text-align: left;
+          margin-top: 12px;
+          font-size: 12px;
+          color: #4e5969;
+          border-left: 2px solid #1f74ca;
+          border-radius: 2px;
+          padding-left: 3px;
+          line-height: 16px;
+        }
+        .ctxsection2{
+          display: flex;
+          justify-content: space-between;
+        }
+        .ctxsection2 .speed-select{
+          width: 50%;
+          height: 22px !important;
+          outline: none;
+          position: relative;
+          top: 10px;
+          border: 1px solid #757575FF;
+          border-radius: 3px;
+          padding-left: 10px;
+        }
+        .ctxsection3{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .feedbackBtn{
+            font-size: 13px;
+            position: relative;
+            top: 5px;
+            cursor: pointer;
+            color: #000;
+        }
+        a{
+            text-decoration: none;
+        }
+    `, null != (e = document.querySelector("head")) && e.appendChild(this.$panelStyle), 3 == a.SchoolType ? null != (e = document.querySelector("#bigContainer")) && e.appendChild(this.$panelWrap) : 7 == a.SchoolType ? null != (e = document.querySelector(".layout-content")) && e.appendChild(this.$panelWrap) : 11 == a.SchoolType ? null != (e = document.querySelector(".task-dashboard-page")) && e.appendChild(this.$panelWrap) : null != (e = document.querySelector("body")) && e.appendChild(this.$panelWrap), l.$title3 = document.querySelector(".title3"), l.$mytoolkey = document.querySelector(".mytoolkey"), l.$haskey = document.querySelector(".haskey"), l.$nokey = document.querySelector(".nokey"), l.$addKey = document.getElementById("addKey"), l.$removeKey = document.getElementById("removeKey"), l.$ipt = document.querySelector(".mytoolkeyipt"), l.$handleSpeedUp = document.querySelector(".handleSpeedUp"), l.$playButton = document.querySelector("#playButton"), l.$ctxTipWrap = document.querySelector("#ctxTipWrap"), l.$ctxsection2 = document.querySelector(".ctxsection2");
+            var e = localStorage.getItem("mytoolkey");
+            e && this.handleSetHtml(e), this.optimizePannel(), this.setSpeedOption(), this.addEvent(), this.getSlogan()
+        }
+ 
+        optimizePannel() {
+            2 == a.SchoolType && (k(".myTool").style.left = "unset", k(".myTool").style.right = "44px", k(".ipt-wrap").style.marginTop = "3px", l.$ipt.style.padding = "11px 3px"), 9 == a.SchoolType && (k(".handleKeyBtn").style.lineHeight = "16px"), 13 != a.SchoolType && 7 != a.SchoolType || (o = [1, 3], a.accelerator = 3), 14 == a.SchoolType && (a.accelerator = 1, o = [1])
+        }
+ 
+        setSpeedOption() {
+            l.$speedSelect = document.querySelector("#ctxspeed");
+            let e = "";
+            for (var t = 0; t < o.length; t++) {
+                var n = `
+                <option value="${o[t]}" class="option">
+                  × ${o[t]}.0
+                </option>
+                `;
+                e += n
+            }
+            l.$speedSelect.innerHTML = e;
+            var i = localStorage.getItem("_localSpeed");
+            i && (l.$speedSelect.value = i, a.accelerator = Number(i))
+        }
+ 
+        handleSetHtml(e) {
+            l.$ipt.style.display = "none", l.$title3.innerText = "当前key：", l.$mytoolkey.innerText = e, l.$mytoolkey.style.display = "block", l.$haskey.style.display = "block", l.$nokey.style.display = "none", l.$removeKey.style.display = "block", l.$addKey.style.display = "none", l.userKey = e
+        }
+ 
+        addEvent() {
+            l.$addKey.addEventListener("click", () => {
+                a.CtxMain.handleAddKey(e => {
+                    this.handleSetHtml(e)
+                })
+            }), l.$removeKey.addEventListener("click", () => {
+                a.CtxMain.handleRemoveKey()
+            }), l.$handleSpeedUp.addEventListener("click", () => {
+                a.CtxMain.handleClickSpeedUp()
+            }), l.$ctxsection2.addEventListener("change", e => {
+                a.CtxMain.handleChangeCtxSpeed(e.target.value)
+            })
+        }
+ 
+        getSlogan() {
+            T({ url: t + "/getslogan", method: "GET" }).then(e => {
+                l.$slogan = document.querySelector("#slogan"), l.$slogan.innerHTML = e.result.text1
+            })
+        }
+    }
+ 
+    function k(e, t = window.document) {
+        t = t.querySelector(e);
+        return null === t ? void 0 : t
+    }
+ 
+    function $(t) {
+        return new Promise(e => setTimeout(e, t))
+    }
+ 
+    function T(n) {
+        return new Promise(t => {
+            try {
+                GM_xmlhttpRequest(Object.assign(Object.assign({}, n), {
+                    onload: function (e) {
+                        200 == e.status && t(JSON.parse(e.response))
+                    }
+                }))
+            } catch (e) {
+                fetch(n.url, { method: n.method }).then(e => e.json()).then(e => {
+                    t(e)
+                })
+            }
+        })
+    }
+ 
+    function f(e, t = 1500) {
+        l.$ctxTipWrap.style.display = "block", l.$ctxTipWrap.innerText = e, setTimeout(() => {
+            l.$ctxTipWrap.style.display = "none"
+        }, t)
+    }
+ 
+    setTimeout(() => {
+        var e;
+        if (e = location.host, /zhihuishu.com/.test(e) && (a.CtxMain = d, a.SchoolType = n.zhihuishu.id), /ua.ulearning.cn/.test(e) && (a.CtxMain = r, a.SchoolType = n.uxueyuan.id), /218.29.91.122:81/.test(e) && (a.CtxMain = s, a.SchoolType = n.henanxinxueyuan.id), /neo.fjnu.cn/.test(e) && (a.CtxMain = c, a.SchoolType = n.fujianshifan.id), /study.wencaischool.net/.test(e) && (a.SchoolType = 3, a.CtxMain = n.ningmengwencai.id), /lhycjy.cloudwis.tech/.test(e) && (a.CtxMain = u, a.SchoolType = n.luohexueyuan.id), /jxjy.gxcic.net:9092/.test(e) && (a.CtxMain = p, a.SchoolType = n.gxcic.id), /www.mxdxedu.com/.test(e) && (a.CtxMain = y, a.SchoolType = n.mengxiangzaixian.id), /www.sclyedu.com/.test(e) && (a.CtxMain = h, a.SchoolType = n.liangyijiaoyu.id), /nto.fjnu.cn/.test(e) && (a.CtxMain = x, a.SchoolType = n.fjsf2.id), /www.zjzx.ah.cn/.test(e) && (a.CtxMain = m, a.SchoolType = n.zjzx.id), /zxpx.mr.mct.gov.cn/.test(e) && (a.CtxMain = v, a.SchoolType = n.zxpxmr.id), /ggfw.hrss.gd.gov.cn/.test(e) && (a.CtxMain = g, a.SchoolType = n.ggfw.id), a.CtxMain || (a.CtxMain = h, a.SchoolType = n.liangyijiaoyu.id), 1 == a.SchoolType) try {
+            {
+                const i = null == (t = k(".video-study")) ? void 0 : t.__vue__;
+                var t = () => {
+                };
+                i.checkout = t, i.notTrustScript = t, i.checkoutNotTrustScript = t;
+                const l = i.videoClick;
+                i.videoClick = function (...e) {
+                    var t = new PointerEvent("click"), n = Object.create({ isTrusted: !0 });
+                    return Object.setPrototypeOf(n, t), e[e.length - 1] = n, l.apply(i, e)
+                }, i.videoClick = function (...e) {
+                    return e[e.length - 1] = { isTrusted: !0 }, l.apply(i, e)
+                }
+            }
+        } catch (e) {
+        }
+        a.CtxMain = new a.CtxMain, new S
+    }, 5e3)
+}();
